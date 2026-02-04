@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Users | SBSSU Library</title>
+    <link rel="shortcut icon" href="/public/assets/beantunilogo_2.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+
+<header class="top-header">
+    <div class="logo-area">
+        <img src="/public/assets/beant_png.png" class="logo" alt="University Logo">
+        <div>
+            <h1>Sardar Beant Singh State University</h1>
+            <p>Library Management System</p>
+        </div>
+    </div>
+</header>
+
+<nav class="main-nav">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="issue.html">Issue / Return</a></li>
+        <li><a href="users.html" class="active">Users</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<section class="form-section fade-in">
+    <h2>Register New Student</h2>
+    
+    <div id="messageArea"></div>
+
+    <form id="userForm" class="user-form">
+        <div class="form-group">
+            <label for="name">Student Name *</label>
+            <input type="text" id="name" required placeholder="Enter full name">
+        </div>
+
+        <div class="form-group">
+            <label for="rollNumber">Roll Number *</label>
+            <input type="text" id="rollNumber" required placeholder="e.g., 2024CSE001">
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address *</label>
+            <input type="email" id="email" required placeholder="student@example.com">
+        </div>
+
+        <div class="form-group">
+            <label for="phone">Phone Number</label>
+            <input type="tel" id="phone" placeholder="+91 9876543210">
+        </div>
+
+        <div class="form-group">
+            <label for="department">Department</label>
+            <input type="text" id="department" placeholder="e.g., Computer Science">
+        </div>
+
+        <div class="form-group">
+            <label for="year">Year</label>
+            <select id="year">
+                <option value="">Select Year</option>
+                <option value="1">First Year</option>
+                <option value="2">Second Year</option>
+                <option value="3">Third Year</option>
+                <option value="4">Fourth Year</option>
+                <option value="5">Fifth Year</option>
+            </select>
+        </div>
+
+        <button type="submit" class="btn-primary">Register Student</button>
+    </form>
+</section>
+
+<section style="max-width: 1400px; margin: 40px auto; padding: 0 40px 60px;">
+    <h2 style="text-align: center; font-family: 'Merriweather', serif; font-size: 28px; color: #b11217; margin-bottom: 32px;">Registered Students</h2>
+    
+    <div style="margin-bottom: 24px;">
+        <input type="text" id="searchInput" placeholder="Search students by name, roll number, or email..." 
+               style="width: 100%; padding: 12px 16px; border: 2px solid #e0e0e0; border-radius: 6px; font-size: 15px;">
+    </div>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Roll Number</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Department</th>
+                    <th>Year</th>
+                    <th>Books Issued</th>
+                    <th>Registered On</th>
+                </tr>
+            </thead>
+            <tbody id="usersTable">
+                <tr>
+                    <td colspan="7" style="text-align: center; padding: 40px;">
+                        <div class="spinner"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+<p>
+            © 2026 Sardar Beant Singh State University – Library Management System project by SANJEEV BHAWRA.
+            <br>
+        </p></footer>
+
+<script src="/public/js/users.js"></script>
+</body>
+</html>

@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Issue Book | SBSSU Library</title>
+    <link rel="shortcut icon" href="/public/assets/beantunilogo_2.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+
+<!-- Header -->
+<header class="top-header">
+    <div class="logo-area">
+        <img src="/public/assets/beant_png.png" class="logo" alt="University Logo">
+        <div>
+            <h1>Sardar Beant Singh State University</h1>
+            <p>Library Management System</p>
+        </div>
+    </div>
+</header>
+
+<!-- Navigation -->
+<nav class="main-nav">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="issue.html" class="active">Issue / Return</a></li>
+        <li><a href="users.html">Users</a></li>
+        <li><a href="admin.html">Admin</a></li>
+    </ul>
+</nav>
+
+<!-- Main content -->
+<section class="form-section fade-in">
+
+    <h2>Issue Book</h2>
+
+    <div id="messageArea"></div>
+
+    <form id="issueForm" class="issue-form">
+
+        <div class="form-group">
+            <label for="userId">Student ID or Roll Number *</label>
+            <input type="text" id="userId" required placeholder="Enter student ID or roll number">
+        </div>
+
+        <div class="form-group">
+            <label for="bookId">Book ID *</label>
+            <input type="text" id="bookId" required placeholder="Enter book ID">
+        </div>
+
+        <div class="form-group">
+            <label for="issueDate">Issue Date *</label>
+            <input type="date" id="issueDate" required>
+        </div>
+
+        <div class="form-group">
+            <label for="dueDate">Due Date *</label>
+            <input type="date" id="dueDate" required>
+        </div>
+
+        <button type="submit" class="btn-primary">Issue Book</button>
+
+    </form>
+
+</section>
+
+<!-- Issued Books Section -->
+<section style="max-width: 1400px; margin: 40px auto; padding: 0 40px 60px;">
+    <h2 style="text-align: center; font-family: 'Merriweather', serif; font-size: 28px; color: #b11217; margin-bottom: 32px;">Currently Issued Books</h2>
+    
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Student</th>
+                    <th>Roll Number</th>
+                    <th>Book Title</th>
+                    <th>Book ID</th>
+                    <th>Issue Date</th>
+                    <th>Due Date</th>
+                    <th>Status</th>
+                    <th>Fine</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody id="issuedBooksTable">
+                <tr>
+                    <td colspan="9" style="text-align: center; padding: 40px;">
+                        <div class="spinner"></div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<footer>
+<p>
+            © 2026 Sardar Beant Singh State University – Library Management System project by SANJEEV BHAWRA.
+            <br>
+        </p></footer>
+
+<script src="/public/js/issue.js"></script>
+</body>
+</html>

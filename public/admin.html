@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin Dashboard | SBSSU Library</title>
+    <link rel="shortcut icon" href="/public/assets/beantunilogo_2.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="/public/css/style.css">
+</head>
+<body>
+
+<header class="top-header">
+    <div class="logo-area">
+        <img src="/public/assets/beant_png.png" class="logo" alt="University Logo">
+        <div>
+            <h1>Sardar Beant Singh State University</h1>
+            <p>Library Management System</p>
+        </div>
+    </div>
+</header>
+
+<nav class="main-nav">
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="books.html">Books</a></li>
+        <li><a href="issue.html">Issue / Return</a></li>
+        <li><a href="users.html">Users</a></li>
+        <li><a href="admin.html" class="active">Admin</a></li>
+    </ul>
+</nav>
+
+<section style="max-width: 1400px; margin: 40px auto; padding: 0 40px;">
+    <h2 style="text-align: center; font-family: 'Merriweather', serif; font-size: 32px; color: #b11217; margin-bottom: 16px;">Admin Dashboard</h2>
+    <p style="text-align: center; color: #767676; margin-bottom: 40px; font-size: 15px;">Comprehensive overview and control center for library operations</p>
+    
+    <div id="messageArea"></div>
+
+    <!-- system .....Statistics -->
+    <div class="stats-grid" id="statsGrid">
+        <div class="spinner"></div>
+    </div>
+
+    <!-- manual reminder  -->
+    <div style="background: white; padding: 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 40px 0;">
+        <h3 style="font-family: 'Merriweather', serif; font-size: 24px; color: #b11217; margin-bottom: 16px;">Email Reminder System</h3>
+        <p style="color: #4a4a4a; margin-bottom: 24px; line-height: 1.7;">
+            The system automatically checks for due and overdue books daily at 9 AM. 
+            You can also manually trigger the reminder check using the button below.
+        </p>
+        <button id="sendRemindersBtn" class="btn-primary">Send Reminders Now</button>
+        <div id="reminderResult" style="margin-top: 16px;"></div>
+    </div>
+
+    <!-- recent activities -->
+    <div style="background: white; padding: 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 40px 0;">
+        <h3 style="font-family: 'Merriweather', serif; font-size: 24px; color: #b11217; margin-bottom: 24px;"> Recent Activities</h3>
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Student</th>
+                        <th>Book</th>
+                        <th>Issue Date</th>
+                        <th>Due Date</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="activitiesTable">
+                    <tr>
+                        <td colspan="5" style="text-align: center; padding: 40px;">
+                            <div class="spinner"></div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Books... Category Chart -->
+    <div style="background: white; padding: 32px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); margin: 40px 0;">
+        <h3 style="font-family: 'Merriweather', serif; font-size: 24px; color: #b11217; margin-bottom: 24px;">Books by Category</h3>
+        <div id="categoryChart"></div>
+    </div>
+</section>
+
+<footer>
+<p>
+            © 2026 Sardar Beant Singh State University  Library Management System project by SANJEEV BHAWRA.
+            <br>
+        </p></footer>
+
+<script src="/public/js/app.js"></script>
+</body>
+</html>
