@@ -1,24 +1,9 @@
-// const images = [
-//   "public/image/hero/Beant_library_1.jpg",
-//   "public/image/hero/Beant_library_2.jpg",
-//   "public/image/hero/Beant_library_3.jpg",
-//   "public/image/hero/Beant_library_4.jpg"
-// ];
-
-// let index = 0;
-// const hero = document.getElementById("hero");
-
-// setInterval(() => {
-//   index = (index + 1) % images.length;
-//   hero.style.backgroundImage = `url("${images[index]}")`;
-// }, 4000);
-
 
 const images = [
-  "/public/image/hero/Beant_library_1.jpg",
-  "/public/image/hero/Beant_library_2.jpg",
-  "/public/image/hero/Beant_library_3.jpg",
-  "/public/image/hero/Beant_library_4.jpg"
+  "image/hero/Beant_library_1.jpg",
+  "image/hero/Beant_library_2.jpg",
+  "image/hero/Beant_library_3.jpg",
+  "image/hero/Beant_library_4.jpg"
 ];
 
 const hero = document.getElementById("hero");

@@ -97,18 +97,38 @@ router.get('/:identifier', async (req, res) => {
     }
 });
 
+// Valid category enum (must match Book model)
+const VALID_CATEGORIES = ['Fiction', 'Non-Fiction', 'Science', 'Technology', 'Mathematics',
+    'Engineering', 'Literature', 'History', 'Biography', 'Reference', 'Other'];
+
 // Create new book
 router.post('/', async (req, res) => {
     try {
-        const { bookId, title, author, isbn, publisher, category, totalCopies, shelf, publishedYear } = req.body;
+        const body = req.body;
+        if (!body || typeof body !== 'object') {
+            return res.status(400).json({
+                success: false,
+                message: 'Invalid request body. Send JSON with bookId, title, author.'
+            });
+        }
+        const { bookId, title, author, isbn, publisher, category, totalCopies, shelf, publishedYear } = body;
 
-        // Check if book already exists
-        const existingBook = await Book.findOne({
-            $or: [
-                { bookId: bookId.toUpperCase() },
-                { isbn: isbn }
-            ]
-        });
+        if (!bookId || !title || !author) {
+            return res.status(400).json({
+                success: false,
+                message: 'Book ID, title and author are required'
+            });
+        }
+
+        const safeBookId = String(bookId).trim().toUpperCase();
+        const safeIsbn = (isbn && String(isbn).trim()) ? String(isbn).trim() : undefined;
+        const safeCategory = (category && VALID_CATEGORIES.includes(category)) ? category : 'Other';
+        const safeTotalCopies = Math.max(1, parseInt(totalCopies, 10) || 1);
+
+        // Check if book already exists (only by isbn if provided)
+        const orConditions = [{ bookId: safeBookId }];
+        if (safeIsbn) orConditions.push({ isbn: safeIsbn });
+        const existingBook = await Book.findOne({ $or: orConditions });
 
         if (existingBook) {
             return res.status(400).json({
@@ -117,18 +137,20 @@ router.post('/', async (req, res) => {
             });
         }
 
-        const book = await Book.create({
-            bookId: bookId.toUpperCase(),
-            title,
-            author,
-            isbn,
-            publisher,
-            category,
-            totalCopies,
-            availableCopies: totalCopies,
-            shelf,
-            publishedYear
-        });
+        const createPayload = {
+            bookId: safeBookId,
+            title: String(title).trim(),
+            author: String(author).trim(),
+            publisher: (publisher && String(publisher).trim()) || undefined,
+            category: safeCategory,
+            totalCopies: safeTotalCopies,
+            availableCopies: safeTotalCopies,
+            shelf: (shelf && String(shelf).trim()) || undefined,
+            publishedYear: (publishedYear && parseInt(publishedYear, 10)) || undefined
+        };
+        if (safeIsbn) createPayload.isbn = safeIsbn;
+
+        const book = await Book.create(createPayload);
 
         res.status(201).json({
             success: true,
@@ -136,9 +158,12 @@ router.post('/', async (req, res) => {
             data: book
         });
     } catch (error) {
+        const message = error.name === 'ValidationError' && error.message
+            ? error.message
+            : (error.message || 'Failed to add book');
         res.status(400).json({
             success: false,
-            message: error.message
+            message
         });
     }
 });
